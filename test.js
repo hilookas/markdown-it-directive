@@ -178,6 +178,20 @@ const cases = [
     );
 
     assert(
+      'should not read a reference without an opening `[`',
+      md.render(':aaa[x] ref]{a=b}\n\n[ref]: /url')
+      ,
+      '<p>{"directive":"aaa","content":"x"} ref]{a=b}</p>\n'
+    );
+
+    assert(
+      'should keep the enclosing link and resolve the shortcut reference',
+      md.render('[a :aaa[x] ref](/help)\n\n[x]: /url\n[ref]: /other')
+      ,
+      '<p><a href="/help">a {"directive":"aaa","content":"x","dests":[["link","/url"],["string",""]]} ref</a></p>\n'
+    );
+
+    assert(
       'should merge same attrs into an array',
       md.renderInline(':aaa[a1234]{a=123 a=233 b=092}')
       ,
@@ -263,6 +277,13 @@ const cases = [
       md.render('::aaa x]')
       ,
       '{"directive":"aaa(B)","contentTitle":"x]"}'
+    );
+
+    assert(
+      'should keep a stray `]` in the block title',
+      md.render('[ref]: /url\n\n::aaa[x] !ref]')
+      ,
+      '{"directive":"aaa(B)","contentTitle":"!ref]","inlineContent":"x"}'
     );
 
     assert(

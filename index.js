@@ -39,6 +39,11 @@ function parseDirectiveName(src, pos, max) {
   return { pos, name: normalizeDirectiveName(src.slice(oldPos, pos)) };
 }
 
+function findLabelEnd(state, pos) {
+  if (state.src.charCodeAt(pos) !== 0x5B/* [ */) return -1;
+  return state.md.helpers.parseLinkLabel(state, pos);
+}
+
 function parseLinkDestinationLabel(md, src, pos, max) {
   if (pos >= max) return null;
   if (src.charCodeAt(pos) !== 0x28/* ( */) return null;
@@ -196,9 +201,7 @@ function parseDirective(state, src, pos, max, allowSpaceBetween) {
 
   // Link text (optional)
   const labelStart = pos,
-        labelEnd = src.charCodeAt(labelStart) === 0x5B/* [ */
-          ? md.helpers.parseLinkLabel(state, labelStart)
-          : -1;
+        labelEnd = findLabelEnd(state, labelStart);
   let content;
   let contentStart, contentEnd;
   if (labelEnd >= 0) {
@@ -218,7 +221,7 @@ function parseDirective(state, src, pos, max, allowSpaceBetween) {
     pos = destsResult.pos;
   } else if (typeof state.env.references !== 'undefined') {
     // Reference mode
-    const destsEnd = md.helpers.parseLinkLabel(state, destsStart);
+    const destsEnd = findLabelEnd(state, destsStart);
     if (destsEnd >= 0) {
       const refText = src.slice(destsStart + 1, destsEnd);
       const ref = state.env.references[md.utils.normalizeReference(refText)];

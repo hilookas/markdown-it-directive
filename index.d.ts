@@ -2,7 +2,7 @@ import DefaultMarkdownIt, {PluginSimple} from 'markdown-it';
 import * as StateInline from 'markdown-it/lib/rules_inline/state_inline';
 import * as StateBlock from 'markdown-it/lib/rules_block/state_block';
 
-export type DirectiveAttrs = Record<string, string>;
+export type DirectiveAttrs = Record<string, string | string[]>;
 export type DirectiveDests = ["link"|"string", string][];
 
 interface InlineHandlerArgs {

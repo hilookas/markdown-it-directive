@@ -10,7 +10,41 @@ Recommended for using with [markdown-it-directive-webcomponents](https://github.
 
 ## Install
 
-`npm i markdown-it-directive`
+`npm i markdown-it-directive@next` (3.0 release candidate)
+
+## Migrating from 2.x to 3.x
+
+The parser and JavaScript plugin API are unchanged. TypeScript users should check
+two things when upgrading.
+
+1. Import directive types directly from `markdown-it-directive`. The default
+   entry no longer adds types to `markdown-it`, so projects can load both 2.x
+   and 3.x declarations. Change the import source for `MarkdownItWithDirectives`,
+   `DirectiveInlineHandler`, `DirectiveBlockHandler` and their argument types.
+2. An attribute that appears once is a string. Repeated keys, including `.class`
+   and `#id`, yield an array in source order. This applies to both inline and
+   block handlers. For example, `{.a .b name=x name=y}` produces
+   `{ class: ['a', 'b'], name: ['x', 'y'] }`. Narrow each value before calling
+   string methods or writing it to a token.
+
+```ts
+import type { DirectiveAttrs } from 'markdown-it-directive';
+
+function className(attrs?: DirectiveAttrs): string {
+  const value = attrs?.class;
+  return Array.isArray(value) ? value.join(' ') : value ?? '';
+}
+```
+
+Choose a policy for each single-value attribute such as `id`. For example, reject
+duplicates or use the first value. When a handler supplies output attributes for
+a markdown-it token, keep those as `Record<string, string>`.
+
+If all dependencies use 3.x, you can temporarily keep the old imports from
+`markdown-it` by importing the plugin from `markdown-it-directive/augment`.
+This entry exports the same plugin and opts into module augmentation for the
+whole TypeScript program. Use the default entry when a dependency still loads
+2.x types, since 2.x already augments `markdown-it`.
 
 ## Required dependencies
 

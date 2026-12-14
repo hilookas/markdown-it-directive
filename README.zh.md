@@ -8,7 +8,37 @@
 
 ## 安装
 
-`npm i markdown-it-directive`
+`npm i markdown-it-directive@next`（3.0 候选版）
+
+## 从 2.x 迁移到 3.x
+
+解析行为和 JavaScript 插件 API 保持不变。TypeScript 用户升级时需要检查两处。
+
+1. 从 `markdown-it-directive` 直接导入指令类型。默认入口不再给 `markdown-it`
+   添加类型，避免同时加载 2.x 和 3.x 声明时发生冲突。原先从 `markdown-it` 导入的
+   `MarkdownItWithDirectives`、`DirectiveInlineHandler`、`DirectiveBlockHandler`
+   和相应的参数类型都要调整导入来源。
+2. 内联和块级指令中，出现一次的属性值为字符串，重复的属性值按出现顺序组成数组。
+   这也适用于 `.class` 和 `#id`。例如，`{.a .b name=x name=y}` 会得到
+   `{ class: ['a', 'b'], name: ['x', 'y'] }`。调用字符串方法或写入 token 前，
+   请先判断属性值的类型。
+
+```ts
+import type { DirectiveAttrs } from 'markdown-it-directive';
+
+function className(attrs?: DirectiveAttrs): string {
+  const value = attrs?.class;
+  return Array.isArray(value) ? value.join(' ') : value ?? '';
+}
+```
+
+对 `id` 等只接受单个值的属性，可按业务需要拒绝重复或取第一个值。传给 markdown-it
+token 的输出属性仍应使用 `Record<string, string>`。
+
+如果所有依赖都使用 3.x，可以临时从 `markdown-it-directive/augment` 导入插件，
+保留原先从 `markdown-it` 导入类型的写法。该入口导出相同的插件，并为整个
+TypeScript 项目启用模块扩展。若依赖中仍有 2.x 的类型，请使用默认入口，
+因为 2.x 已经扩展了 `markdown-it`。
 
 ## 所需依赖
 

@@ -16,6 +16,7 @@ function assert(description, received, expected) {
 }
 
 function test() {
+  assert('the opt-in type entry uses the same plugin', require('./augment'), directivePlugin);
   for (const case_ of cases) {
     case_[1]()
   }

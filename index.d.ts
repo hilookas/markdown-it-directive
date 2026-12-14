@@ -1,7 +1,8 @@
-import DefaultMarkdownIt, {PluginSimple} from 'markdown-it';
-import * as StateInline from 'markdown-it/lib/rules_inline/state_inline';
-import * as StateBlock from 'markdown-it/lib/rules_block/state_block';
+import DefaultMarkdownIt = require('markdown-it');
+import StateInline = require('markdown-it/lib/rules_inline/state_inline');
+import StateBlock = require('markdown-it/lib/rules_block/state_block');
 
+/** Single values are strings. Repeated keys preserve all values in source order. */
 export type DirectiveAttrs = Record<string, string | string[]>;
 export type DirectiveDests = ["link"|"string", string][];
 
@@ -31,29 +32,16 @@ interface BlockHandlerArgs {
     directiveStartLine: number;
     directiveEndLine: number;
 }
-type InlineHandler = (args: DirectiveInlineHandlerArgs) => boolean | void;
-type BlockHandler = (args: DirectiveBlockHandlerArgs) => boolean | void;
-
-export type DirectiveInlineHandler = InlineHandler;
+export type DirectiveInlineHandler = (args: DirectiveInlineHandlerArgs) => boolean | void;
 export type DirectiveInlineHandlerArgs = InlineHandlerArgs;
-export type DirectiveBlockHandler = BlockHandler;
+export type DirectiveBlockHandler = (args: DirectiveBlockHandlerArgs) => boolean | void;
 export type DirectiveBlockHandlerArgs = BlockHandlerArgs;
 
-interface MarkdownIt extends DefaultMarkdownIt {
+export interface MarkdownItWithDirectives extends DefaultMarkdownIt {
     inlineDirectives: Record<string, DirectiveInlineHandler>;
     blockDirectives: Record<string, DirectiveBlockHandler>;
 }
 
-export interface MarkdownItWithDirectives extends MarkdownIt {}
-
-declare module 'markdown-it' {
-    export type DirectiveInlineHandler = InlineHandler;
-    export type DirectiveInlineHandlerArgs = InlineHandlerArgs;
-    export type DirectiveBlockHandler = BlockHandler;
-    export type DirectiveBlockHandlerArgs = BlockHandlerArgs;
-    export interface MarkdownItWithDirectives extends MarkdownIt {}
-}
-
-declare const load: PluginSimple;
+declare const load: DefaultMarkdownIt.PluginSimple;
 
 export default load;

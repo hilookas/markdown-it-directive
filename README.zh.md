@@ -8,7 +8,7 @@
 
 ## 安装
 
-`npm i markdown-it-directive@next`（3.0 候选版）
+`npm i markdown-it-directive`
 
 ## 从 2.x 迁移到 3.x
 

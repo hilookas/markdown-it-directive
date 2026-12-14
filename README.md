@@ -10,7 +10,7 @@ Recommended for using with [markdown-it-directive-webcomponents](https://github.
 
 ## Install
 
-`npm i markdown-it-directive@next` (3.0 release candidate)
+`npm i markdown-it-directive`
 
 ## Migrating from 2.x to 3.x
 

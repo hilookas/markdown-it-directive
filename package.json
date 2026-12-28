@@ -32,6 +32,11 @@
     "markdown-it-directive-v2": "npm:markdown-it-directive@2.0.8",
     "typescript": "5.9.3"
   },
+  "peerDependenciesMeta": {
+    "@types/markdown-it": {
+      "optional": true
+    }
+  },
   "peerDependencies": {
     "@types/markdown-it": "^12.0.0 || ^13.0.0",
     "markdown-it": "^12.0.0 || ^13.0.0"

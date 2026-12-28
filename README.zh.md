@@ -10,6 +10,8 @@
 
 `npm i markdown-it-directive`
 
+使用 TypeScript 时，请将与 `markdown-it` 主版本一致的 `@types/markdown-it` 安装为开发依赖。
+
 ## 从 2.x 迁移到 3.x
 
 解析行为和 JavaScript 插件 API 保持不变。TypeScript 用户升级时需要检查两处。

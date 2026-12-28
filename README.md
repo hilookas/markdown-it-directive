@@ -12,6 +12,8 @@ Recommended for using with [markdown-it-directive-webcomponents](https://github.
 
 `npm i markdown-it-directive`
 
+For TypeScript, install the matching major version of `@types/markdown-it` as a dev dependency.
+
 ## Migrating from 2.x to 3.x
 
 The parser and JavaScript plugin API are unchanged. TypeScript users should check
